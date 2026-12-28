@@ -1,4 +1,4 @@
-// Placeholder Firebase options for the public portfolio showcase.
+// Placeholder Firebase options for local setup.
 // Run `flutterfire configure` locally to generate real platform options
 // for your own Firebase project.
 import 'package:firebase_core/firebase_core.dart' show FirebaseOptions;
