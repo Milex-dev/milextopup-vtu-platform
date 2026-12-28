@@ -1,4 +1,4 @@
-# MilexTopup — Architecture & Code Showcase
+# MilexTopup — Nigerian VTU & Wallet Platform
 
 **MilexTopup** is a full-stack Nigerian **virtual-top-up (VTU) & wallet platform** built with **Flutter (Dart)**, **Firebase**, **TypeScript 2nd-gen Cloud Functions (Node.js 24)**, **Monnify** (payments & dedicated virtual accounts), and **VTpass** (airtime, data bundles, catalogue sync & transaction requery).
 
