@@ -1,7 +1,5 @@
 # MilexTopup — Architecture & Code Showcase
 
-> **Sanitized public portfolio repository.** All private Firebase configuration files (`google-services.json`, `firebase_options.dart` values), project identifiers, internal handover logs, and personal/test details have been replaced with placeholders. The commercial repository remains private.
-
 **MilexTopup** is a full-stack Nigerian **virtual-top-up (VTU) & wallet platform** built with **Flutter (Dart)**, **Firebase**, **TypeScript 2nd-gen Cloud Functions (Node.js 24)**, **Monnify** (payments & dedicated virtual accounts), and **VTpass** (airtime, data bundles, catalogue sync & transaction requery).
 
 ---
