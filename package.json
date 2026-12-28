@@ -1,0 +1,20 @@
+{
+  "name": "milex-vtu-platform",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:rules": "node --test tests/firestore.rules.test.js",
+    "test:bootstrap": "node --test tests/account-bootstrap.emulator.test.js",
+    "test:helpers": "npm --prefix functions run build && node --test tests/idempotency-and-audit.emulator.test.js",
+    "test:callable-guard": "npm --prefix functions run build && node --test tests/callable-guard.test.js",
+    "test:providers": "npm --prefix functions run build && node --test tests/money-and-providers.test.js",
+    "test:financial": "npm --prefix functions run build && node --test tests/financial-workflows.emulator.test.js",
+    "test:support-admin": "npm --prefix functions run build && node --test tests/support-and-admin.emulator.test.js",
+    "test:emulator": "npm run test:rules && npm run test:bootstrap && npm run test:helpers && npm run test:financial && npm run test:support-admin"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "6.0.0",
+    "firebase": "13.5.1"
+  }
+}

@@ -1,0 +1,122 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function owns(userId) {
+      return signedIn() && request.auth.uid == userId;
+    }
+
+    // Financial and administrative writes are Cloud Functions-only. Firebase
+    // Admin SDK writes bypass these Rules, so Functions must still authenticate,
+    // authorize, validate, and audit every request.
+    match /users/{userId} {
+      allow get: if owns(userId);
+      allow list, create, delete: if false;
+      allow update: if owns(userId)
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(["displayName", "phoneNumber", "photoUrl", "updatedAt"])
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    match /virtual_accounts/{userId} {
+      allow get: if owns(userId);
+      allow list, create, update, delete: if false;
+    }
+
+    match /wallets/{userId} {
+      allow get: if owns(userId);
+      allow list, create, update, delete: if false;
+    }
+
+    match /wallet_transactions/{transactionId} {
+      allow get, list: if signedIn()
+        && resource.data.userId == request.auth.uid;
+      allow create, update, delete: if false;
+    }
+
+    match /payment_transactions/{paymentId} {
+      allow get, list: if signedIn()
+        && resource.data.userId == request.auth.uid;
+      allow create, update, delete: if false;
+    }
+
+    match /airtime_transactions/{transactionId} {
+      allow get, list: if signedIn()
+        && resource.data.userId == request.auth.uid;
+      allow create, update, delete: if false;
+    }
+
+    match /data_transactions/{transactionId} {
+      allow get, list: if signedIn()
+        && resource.data.userId == request.auth.uid;
+      allow create, update, delete: if false;
+    }
+
+    // Catalogue records must contain no provider cost, provider credential, or
+    // other non-customer information. The backend publishes active entries.
+    match /networks/{networkId} {
+      allow get, list: if signedIn() && resource.data.active == true;
+      allow create, update, delete: if false;
+    }
+
+    match /data_plans/{planId} {
+      allow get, list: if signedIn() && resource.data.active == true;
+      allow create, update, delete: if false;
+    }
+
+    match /notifications/{notificationId} {
+      allow get, list: if signedIn()
+        && resource.data.userId == request.auth.uid;
+      allow update: if signedIn()
+        && resource.data.userId == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(["readAt"])
+        && request.resource.data.readAt == request.time;
+      allow create, delete: if false;
+    }
+
+    // Support-ticket creation and staff responses go through callable
+    // Functions so input can be validated and rate limited server-side.
+    match /support_tickets/{ticketId} {
+      allow get, list: if signedIn()
+        && resource.data.userId == request.auth.uid;
+      allow create, update, delete: if false;
+    }
+
+    match /payment_webhooks/{eventId} {
+      allow read, write: if false;
+    }
+
+    match /api_providers/{providerId} {
+      allow read, write: if false;
+    }
+
+    match /admin_users/{adminId} {
+      allow read, write: if false;
+    }
+
+    match /system_settings/{settingId} {
+      allow read, write: if false;
+    }
+
+    match /idempotency_keys/{keyId} {
+      allow read, write: if false;
+    }
+
+    match /transaction_audits/{auditId} {
+      allow read, write: if false;
+    }
+
+    match /provider_reconciliations/{reconciliationId} {
+      allow read, write: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
